@@ -12,6 +12,7 @@ print("Your goal is to finish your cards")
 
 
 
+#here we are building the deck
 
 def build_deck():
     deck = []
@@ -23,7 +24,7 @@ def build_deck():
         deck.extend([("Wild", wild)] * 4)
     random.shuffle(deck)
     return deck
-
+#is the card valid?
 def is_valid_play(card, top_card, current_color):
     c_color, c_val = card
     t_val = top_card
@@ -34,6 +35,7 @@ def format_card(card):
 
 def play_uno():
     deck = build_deck()
+    #each player = 7 cards each
     player_hand = [deck.pop() for _ in range(7)]
     bot_hand = [deck.pop() for _ in range(7)]
     
