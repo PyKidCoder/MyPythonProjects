@@ -11,7 +11,7 @@ def getWord():
   if guessedWord in wordlist:
     
     for kk in range(5):
-      label = tk.Label(text=guessedWord[kk].upper(),
+      label = tk.Label(gm_frame , text=guessedWord[kk].upper(),
                        pady=5,
                       font=12,
                        borderwidth=1,
@@ -56,10 +56,14 @@ window = tk.Tk()
 window.title("Wordle")
 window.geometry("300x300")
 
+gm_frame = tk.Frame(window , borderwidth = 1 ,relief = "raised")
+gm_frame.grid(row = 0, column  = 1, columnspan = 1, pady = 5 , sticky = tk.NSEW)
 
-EntryBox = tk.Entry()
+
+
+EntryBox = tk.Entry(gm_frame)
 EntryBox.grid(row=99, column=0, columnspan=5)
-GuessButton = tk.Button(text="Guess", command=getWord)
+GuessButton = tk.Button(gm_frame , text="Guess", command=getWord)
 GuessButton.grid(row=100, column=0, columnspan=5)
 
 kb_frame = tk.Frame(window , borderwidth = 1 ,relief = "raised")
